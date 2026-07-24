@@ -1,5 +1,6 @@
 import React from "react";
 import { Gamepad2, Swords, Trophy } from "lucide-react";
+import { useI18n } from "../../i18n/I18nContext";
 
 const ICONS = {
   arcade: Gamepad2,
@@ -8,6 +9,7 @@ const ICONS = {
 };
 
 export default function PlanCard({ plan, billing, selected, onSelect }) {
+  const { t } = useI18n();
   const price = billing === "yearly" ? plan.priceYearly : plan.priceMonthly;
   const suffix = billing === "yearly" ? "/yr" : "/mo";
   const Icon = ICONS[plan.icon];
@@ -29,13 +31,13 @@ export default function PlanCard({ plan, billing, selected, onSelect }) {
       </span>
 
       <div>
-        <p className="font-bold text-slate-900">{plan.name}</p>
+        <p className="font-bold text-slate-900">{t(`plans.${plan.id}.name`)}</p>
         <p className="mt-1 text-sm text-slate-500">
           ${price}{suffix}
         </p>
         {billing === "yearly" && (
           <p className="mt-1 text-xs font-semibold text-slate-900">
-            2 months free
+            {t("ui.monthsFree")}
           </p>
         )}
       </div>

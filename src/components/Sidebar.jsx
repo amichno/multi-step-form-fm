@@ -1,5 +1,6 @@
 import React from "react";
 import { STEPS } from "../data/content";
+import { useI18n } from "../i18n/I18nContext";
 
 function DecorativeBlobs() {
   return (
@@ -19,6 +20,8 @@ function DecorativeBlobs() {
 }
 
 export default function Sidebar({ currentStep }) {
+  const { t } = useI18n();
+
   return (
     <div className="relative flex h-full w-full flex-col gap-8 overflow-hidden rounded-xl bg-indigo-600 p-8 sm:p-10">
       <DecorativeBlobs />
@@ -38,10 +41,10 @@ export default function Sidebar({ currentStep }) {
             </span>
             <div className="hidden sm:block">
               <p className="text-[11px] uppercase tracking-wide text-indigo-200">
-                Step {step.id}
+                {t("ui.stepLabel")} {step.id}
               </p>
               <p className="text-sm font-bold uppercase tracking-wide text-white">
-                {step.label}
+                {t(`steps.${step.id}`)}
               </p>
             </div>
           </div>

@@ -1,6 +1,8 @@
 import React from "react";
+import { useI18n } from "../../i18n/I18nContext";
 
 export default function AddOnItem({ addon, billing, checked, onToggle }) {
+  const { t } = useI18n();
   const price = billing === "yearly" ? addon.priceYearly : addon.priceMonthly;
   const suffix = billing === "yearly" ? "/yr" : "/mo";
 
@@ -19,8 +21,12 @@ export default function AddOnItem({ addon, billing, checked, onToggle }) {
         className="h-5 w-5 flex-none rounded accent-indigo-600"
       />
       <div className="flex-1">
-        <p className="text-sm font-bold text-slate-900">{addon.name}</p>
-        <p className="text-xs text-slate-500">{addon.description}</p>
+        <p className="text-sm font-bold text-slate-900">
+          {t(`addons.${addon.id}.name`)}
+        </p>
+        <p className="text-xs text-slate-500">
+          {t(`addons.${addon.id}.description`)}
+        </p>
       </div>
       <p className="flex-none text-sm text-indigo-600">
         +${price}{suffix}

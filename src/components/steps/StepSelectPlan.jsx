@@ -1,15 +1,18 @@
 import React from "react";
 import PlanCard from "../ui/PlanCard";
 import { PLANS } from "../../data/content";
+import { useI18n } from "../../i18n/I18nContext";
 
 export default function StepSelectPlan({ data, errors, onSelectPlan, onToggleBilling }) {
+  const { t } = useI18n();
+
   return (
     <div>
       <h1 className="font-mono text-3xl font-bold text-slate-900">
-        Select your plan
+        {t("ui.selectPlanTitle")}
       </h1>
       <p className="mt-2 text-sm text-slate-500">
-        You have the option of monthly or yearly billing.
+        {t("ui.selectPlanSubtitle")}
       </p>
 
       {errors.plan && (
@@ -36,7 +39,7 @@ export default function StepSelectPlan({ data, errors, onSelectPlan, onToggleBil
             data.billing === "monthly" ? "text-slate-900" : "text-slate-400"
           }`}
         >
-          Monthly
+          {t("ui.monthly")}
         </span>
         <button
           type="button"
@@ -56,7 +59,7 @@ export default function StepSelectPlan({ data, errors, onSelectPlan, onToggleBil
             data.billing === "yearly" ? "text-slate-900" : "text-slate-400"
           }`}
         >
-          Yearly
+          {t("ui.yearly")}
         </span>
       </div>
     </div>

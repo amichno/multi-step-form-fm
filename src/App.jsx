@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import Sidebar from "./components/Sidebar";
 import MobileStepHeader from "./components/MobileStepHeader";
+import LanguageSwitcher from "./components/LanguageSwitcher";
 import StepYourInfo from "./components/steps/StepYourInfo";
 import StepSelectPlan from "./components/steps/StepSelectPlan";
 import StepAddOns from "./components/steps/StepAddOns";
 import StepSummary from "./components/steps/StepSummary";
+import { I18nProvider, useI18n } from "./i18n/I18nContext";
 
 const INITIAL_DATA = {
   name: "",
@@ -18,7 +20,8 @@ const INITIAL_DATA = {
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^[+\d][\d\s-]{7,}$/;
 
-export default function App() {
+function AppContent() {
+  const { t } = useI18n();
   const [step, setStep] = useState(1);
   const [data, setData] = useState(INITIAL_DATA);
   const [errors, setErrors] = useState({});
@@ -64,21 +67,21 @@ export default function App() {
     const newErrors = {};
 
     if (currentStep === 1) {
-      if (!data.name.trim()) newErrors.name = "This field is required";
+      if (!data.name.trim()) newErrors.name = t("ui.errorRequired");
       if (!data.email.trim()) {
-        newErrors.email = "This field is required";
+        newErrors.email = t("ui.errorRequired");
       } else if (!EMAIL_REGEX.test(data.email)) {
-        newErrors.email = "Enter a valid email";
+        newErrors.email = t("ui.errorEmail");
       }
       if (!data.phone.trim()) {
-        newErrors.phone = "This field is required";
+        newErrors.phone = t("ui.errorRequired");
       } else if (!PHONE_REGEX.test(data.phone)) {
-        newErrors.phone = "Enter a valid phone number";
+        newErrors.phone = t("ui.errorPhone");
       }
     }
 
     if (currentStep === 2) {
-      if (!data.plan) newErrors.plan = "Please select a plan to continue";
+      if (!data.plan) newErrors.plan = t("ui.errorPlan");
     }
 
     // Krok 3 (Add-ons) jest opcjonalny — brak walidacji.
@@ -117,6 +120,10 @@ export default function App() {
           </div>
 
           <div className="relative z-10 mx-4 -mt-20 flex flex-1 flex-col items-center justify-center rounded-xl bg-white px-6 py-10 text-center shadow-xl sm:static sm:mx-0 sm:mt-0 sm:rounded-none sm:px-10 sm:py-16 sm:shadow-none">
+            <div className="absolute right-4 top-4 sm:right-6 sm:top-6">
+              <LanguageSwitcher />
+            </div>
+
             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-b from-rose-400 to-rose-500">
               <svg
                 viewBox="0 0 24 24"
@@ -135,12 +142,10 @@ export default function App() {
             </div>
 
             <h1 className="mt-6 font-mono text-2xl font-bold text-slate-900">
-              Thank you!
+              {t("ui.thankYouTitle")}
             </h1>
             <p className="mt-3 max-w-sm text-sm text-slate-500">
-              Thanks for confirming your subscription! We hope you have fun
-              using our platform. If you ever need support, please feel free
-              to email us at{" "}
+              {t("ui.thankYouBody")}{" "}
               <span className="font-semibold text-slate-600">
                 support@lorumgaming.com
               </span>
@@ -162,6 +167,10 @@ export default function App() {
         </div>
 
         <div className="relative z-10 mx-4 -mt-20 flex flex-col rounded-xl bg-white p-6 pb-8 shadow-xl sm:static sm:mx-0 sm:mt-0 sm:rounded-none sm:p-10 sm:shadow-none">
+          <div className="flex justify-end">
+            <LanguageSwitcher />
+          </div>
+
           <div className="flex-1">
             {step === 1 && (
               <StepYourInfo data={data} errors={errors} onChange={handleChange} />
@@ -189,7 +198,7 @@ export default function App() {
                 onClick={goBack}
                 className="whitespace-nowrap text-sm font-semibold text-slate-500 hover:text-slate-900"
               >
-                Go Back
+                {t("ui.goBack")}
               </button>
             ) : (
               <span />
@@ -201,7 +210,7 @@ export default function App() {
                 onClick={goNext}
                 className="whitespace-nowrap rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-600"
               >
-                Next Step
+                {t("ui.nextStep")}
               </button>
             ) : (
               <button
@@ -209,12 +218,20 @@ export default function App() {
                 onClick={handleConfirm}
                 className="whitespace-nowrap rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
               >
-                Confirm
+                {t("ui.confirm")}
               </button>
             )}
           </div>
         </div>
       </div>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <I18nProvider defaultLocale="pl">
+      <AppContent />
+    </I18nProvider>
   );
 }
